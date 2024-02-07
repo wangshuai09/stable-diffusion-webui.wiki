@@ -1,5 +1,5 @@
 ## Linux
-Ascend CANN packages can only installed on Linux.
+Ascend CANN packages can only install on Linux.
 
 Preparation: Before installing stable-diffusion-webui for NPU, you should make sure that have installed the right [CANN toolkit and kernels](https://www.hiascend.com/developer/download/community/result?module=cann&cann=7.0.0.beta1).
 
@@ -51,6 +51,8 @@ conda activate torch_npu
 # install stable-diffusion-webui
 git clone --branch dev https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
 cd stable-diffusion-webui
+python -m venv venv
+source ./venv/bin/activate
 pip install torch==2.1.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu 
 pip install torch_npu==2.1.0
 pip install https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip --prefer-binary
@@ -69,16 +71,16 @@ git -C k-diffusion checkout ab527a9a6d347f364e3d185ba6d714e22d80cb3c
 git clone https://github.com/salesforce/BLIP.git BLIP 
 git -C BLIP checkout 48211a1594f1321b00f14c9f7a5b4813144b2fb9 
 pip install -r requirements.txt 
-pip install -r requirements_for_npu.txt 
+pip install -r requirements_npu.txt 
 ```
 ## Use directly
 
-There is a packageed image, based on above manual steps. And this image has installed CANN toolkit,  kernels and v1-5-pruned-emaonly.safetensors in advance.
+There is a packageed image, based on above manual steps. And this image has installed CANN toolkit, kernels and v1-5-pruned-emaonly.safetensors in advance.
 You can simply use this image:
 
 ```shell 
 docker pull wangshuai09/ubuntu-cann7.0.0-torch21-py310-stable_diffusion:latest
-docker run --network host --name torch_npu --device /dev/davinci2 --device /dev/davinci_manager --device /dev/devmm_svm --device /dev/hisi_hdc -v /usr/local/dcmi:/usr/local/dcmi -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info -v /data/disk3/wangshuai:/root/wangshuai -it wangshuai09/ubuntu-cann7.0.0-torch21-py310-stable_diffusion:latest bash
+docker run --network host --name torch_npu --device /dev/davinci2 --device /dev/davinci_manager --device /dev/devmm_svm --device /dev/hisi_hdc -v /usr/local/dcmi:/usr/local/dcmi -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info -it wangshuai09/ubuntu-cann7.0.0-torch21-py310-stable_diffusion:latest bash
 cd stable-diffusion-webui
 ./webui.sh --listen --skip-torch-cuda-test --no-half
 ```
