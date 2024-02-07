@@ -73,7 +73,7 @@ git -C BLIP checkout 48211a1594f1321b00f14c9f7a5b4813144b2fb9
 pip install -r requirements.txt 
 pip install -r requirements_npu.txt 
 ```
-## Use directly
+### Use directly
 
 There is a packageed image, based on above manual steps. And this image has installed CANN toolkit, kernels and v1-5-pruned-emaonly.safetensors in advance.
 You can simply use this image:
@@ -85,4 +85,4 @@ cd stable-diffusion-webui
 ./webui.sh --listen --skip-torch-cuda-test --no-half
 ```
 
-This guide has been tested with CANN 7.0.0, Python 3.9.6, PyTorch 2.1.0, torch-npu 2.1.0.
+This guide has been tested with linux aarch64, CANN 7.0.0, Python 3.9.6, PyTorch 2.1.0, torch-npu 2.1.0.
