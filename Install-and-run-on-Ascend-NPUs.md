@@ -1,5 +1,5 @@
 ## Linux
-Ascend CANN packages can only install on Linux.
+Ascend CANN packages can only be installed on Linux.
 
 Preparation: Before installing stable-diffusion-webui for NPU, you should make sure that have installed the right [CANN toolkit and kernels](https://www.hiascend.com/developer/download/community/result?module=cann&cann=7.0.0.beta1).
 
