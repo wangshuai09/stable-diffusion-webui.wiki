@@ -7,28 +7,14 @@ Preparation: Before installing stable-diffusion-webui for NPU, you should make s
 
 1. Install Python3.10.6
 
-    First methond（Recommend）：
     Install [miniconda](https://docs.conda.io/projects/miniconda/en/latest/)
 
     ```shell
     conda create -n python310 python=3.10.6
     conda activate python310
     ```
-
-    Second method：
-    Install [Python3.10.6](https://www.python.org/ftp/python/3.10.6/Python-3.10.6.tgz)
-
-    ```shell
-    tar -zxvf Python-3.10.6.tgz
-    cd Python-3.10.6
-    ./configure
-    make -j4 
-    make insall 
-    rm /usr/bin/python
-    ln -s /usr/local/python3/bin/python3.10 /usr/bin/python
-    ```
-
 2. Start run stable-diffusion-webui
+
     `./webui.sh --skip-torch-cuda-test --no-half`
     this command will install torch and torch_npu on Ascend device automatically when you first install. 
 
@@ -85,4 +71,4 @@ cd stable-diffusion-webui
 ./webui.sh --listen --skip-torch-cuda-test --no-half
 ```
 
-This guide has been tested with linux aarch64, CANN 7.0.0, Python 3.9.6, PyTorch 2.1.0, torch-npu 2.1.0.
+This guide has been tested with linux aarch64, CANN 7.0.0, Python 3.10.6, PyTorch 2.1.0, torch-npu 2.1.0.
