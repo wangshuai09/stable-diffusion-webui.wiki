@@ -15,7 +15,7 @@ Preparation: Before installing stable-diffusion-webui for NPU, you should make s
     ```
 2. Start run stable-diffusion-webui
 
-    `./webui.sh --skip-torch-cuda-test --no-half`
+    `./webui.sh --listen --skip-torch-cuda-test --no-half`
     this command will install torch and torch_npu on Ascend device automatically when you first install. 
 
 #### Manual Installation
